@@ -13,6 +13,7 @@
 
 const CFG = {
   CAPACITY: 300,               // cupo máximo de PERSONAS (cámbialo)
+  ADMIN_PIN: "CAMBIA-ESTE-PIN", // PIN para ver la lista en /puerta (cámbialo)
   SHEET: "Guestlist",
   EVENT_TITLE: "THE LAST RAVE",
   DATE_LABEL: "Sábado 19 de diciembre 2026",
@@ -64,6 +65,12 @@ function doPost(e) {
   try {
     lock.waitLock(20000);
     const d = JSON.parse(e.postData.contents || "{}");
+    if (d.action === "list") {
+      if (String(d.pin || "") !== CFG.ADMIN_PIN || CFG.ADMIN_PIN === "CAMBIA-ESTE-PIN") return json_({ ok: false, error: "PIN incorrecto" });
+      const shL = getSheet_(), lastL = shL.getLastRow();
+      const rowsL = lastL >= 2 ? shL.getRange(2, 1, lastL - 1, 5).getValues() : [];
+      return json_({ ok: true, people: countPeople_(shL), list: rowsL.map(r => ({ code: r[1], name: r[2], guests: Number(r[4]) || 1 })) });
+    }
     const name = String(d.name || "").trim().slice(0, 80);
     const email = String(d.email || "").trim().toLowerCase().slice(0, 120);
     let guests = parseInt(d.guests, 10); if (!(guests >= 1 && guests <= 4)) guests = 1;
