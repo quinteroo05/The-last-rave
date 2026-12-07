@@ -56,6 +56,7 @@ async function load(){
     $("login").style.display = "none";
     $("list").style.display = "block";
     $("sub").textContent = r.people + (r.people === 1 ? " persona" : " personas");
+    r.list = r.list.filter(x => x.code && x.name);
     const ol = $("list"); ol.textContent = "";
     if (!r.list.length) { const p=document.createElement("li"); p.className="empty"; p.textContent="Todavía no hay registros."; ol.append(p); }
     r.list.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"es")).forEach(x => {
