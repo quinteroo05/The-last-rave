@@ -155,9 +155,9 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIxiKI1u09j5Z7GJ2HgxsUe6zo7d0R40lEbcESncdnJmOZpnhqgDzf70esCoHdPBf6BA/exec"; // URL de la Web App de Apps Script (termina en /exec)
 const EV = {
   title: "THE LAST RAVE",
-  start: "2026-12-19T21:00:00-06:00",
-  end:   "2026-12-20T05:00:00-06:00",
-  hora:  "9:00 PM",
+  start: "2026-12-19T19:00:00-06:00",
+  end:   "2026-12-20T04:00:00-06:00",
+  hora:  "7:00 PM",
   place: "Santana Pacueco, San Diego de la Unión, Guanajuato",
   details: "El último rave del 2026. Acceso gratis. Trae tu bebida."
 };
@@ -170,7 +170,7 @@ const gcalUrl = extra => "https://calendar.google.com/calendar/render?action=TEM
   +"&dates="+stamp(EV.start)+"/"+stamp(EV.end)+"&details="+encodeURIComponent(EV.details+(extra?"\n\n"+extra:""))
   +"&location="+encodeURIComponent(EV.place);
 
-$("hora").textContent = EV.hora+" – 5:00 AM";
+$("hora").textContent = EV.hora+" – 4:00 AM";
 $("tH").textContent = EV.hora;
 $("gcal").href = gcalUrl("");
 $("map").href = MAP_URL;
