@@ -35,7 +35,7 @@
   .pill{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none;cursor:pointer}
   .pill:hover{border-color:#5a5a66}
   h2{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.04em;margin:28px 0 10px}
-  .info{color:#cfcfd6;font-size:15px}.info p+p{margin-top:8px}
+  .info{color:#cfcfd6;font-size:15px;list-style:none}.info li{position:relative;padding-left:18px}.info li+li{margin-top:8px}.info li::before{content:"–";position:absolute;left:0;color:var(--red);font-weight:700}
   .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
   .tier{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .tier p{font-weight:700}.tier span{display:block;color:var(--dim);font-size:13px;font-weight:400}
@@ -99,11 +99,12 @@
     </div>
 
     <h2>Información</h2>
-    <div class="info">
-      <p>El último rave del 2026. Acceso gratis con registro: te llega tu entrada al correo y solo la enseñas en la puerta.</p>
-      <p>Trae tu bebida.</p>
-      <p>🎁 Sube una historia etiquetando a Future Dance y entra gratis al After Party Vol.5.</p>
-    </div>
+    <ul class="info">
+      <li>El último rave del 2026.</li>
+      <li>Acceso gratis con registro: te llega tu entrada al correo y solo la enseñas en la puerta.</li>
+      <li>Trae tu bebida.</li>
+      <li>Sube una historia etiquetando a Future Dance y entra gratis al After Party Vol.5.</li>
+    </ul>
 
     <h2>Entradas</h2>
     <form class="box" id="f" novalidate>
